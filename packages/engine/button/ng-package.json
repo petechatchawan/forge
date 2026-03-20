@@ -1,0 +1,6 @@
+{
+  "$schema": "https://github.com/ng-packagr/ng-packagr/raw/main/ng-package.schema.json",
+  "lib": {
+    "entryFile": "src/index.ts"
+  }
+}

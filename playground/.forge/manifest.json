@@ -1,0 +1,14 @@
+{
+  "forge-spec": "1.0",
+  "components": {
+    "button": {
+      "engine-version": "0.1.0",
+      "blueprint-schema-version": "1.0.0",
+      "blueprint-hash": "sha256-normalized:25922cea93640718718e1fcda8e57d7a1c1f5b8f50060733eda044eefda90592",
+      "blueprint-modified": false,
+      "synced-at": "2026-03-20T15:56:38.116Z",
+      "sync-model": "normalized-text-v0.1",
+      "output-dir": "src/components/ui"
+    }
+  }
+}

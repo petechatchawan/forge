@@ -1,0 +1,39 @@
+// @forge-generated
+// @forge-version: {{engineVersion}}
+// @forge-schema: {{blueprintSchemaVersion}}
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { ButtonEngine } from '@forge/engine/button';
+import { ButtonSkin } from './button.skin';
+import { BUTTON_STYLING_CONTRACT } from '@forge/engine/button';
+
+@Component({
+  selector: 'ui-button',
+  standalone: true,
+  hostDirectives: [{
+    directive: ButtonEngine,
+    inputs: ['variant', 'size', 'disabled', 'loading'],
+    outputs: ['pressed'],
+  }],
+  providers: [
+    ButtonSkin,
+    {
+      provide: BUTTON_STYLING_CONTRACT,
+      useExisting: ButtonEngine,
+    },
+  ],
+  template: `
+    @if (engine.loading()) {
+      <span class="animate-spin mr-2">⏳</span>
+    }
+    <ng-content />
+  `,
+  host: {
+    '[class]': 'skin.classes()',
+    '[attr.data-state]': 'engine.state',
+  },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ButtonComponent {
+  protected engine = inject(ButtonEngine);
+  protected skin   = inject(ButtonSkin);
+}

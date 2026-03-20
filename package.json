@@ -1,0 +1,27 @@
+{
+  "name": "forge",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "playground"
+  ],
+  "scripts": {
+    "build:engine": "pnpm --filter @forge/engine/button build",
+    "build:cli": "pnpm --filter @forge/cli build",
+    "build:playground": "pnpm --filter playground build",
+    "build": "pnpm run build:engine && pnpm run build:cli",
+    "start:playground": "pnpm --filter playground start",
+    "test": "pnpm --filter @forge/cli test && pnpm --filter @forge/engine/button test",
+    "test:cli": "bun test ./packages/cli",
+    "test:engine": "bun test ./packages/engine/button"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.2",
+    "@angular/core": "^21.2.0",
+    "@types/node": "^25.5.0",
+    "esbuild": "0.27.4",
+    "ng-packagr": "^21.2.1",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,65 @@
+<div class="min-h-screen bg-[color:var(--background)] p-8">
+  <div class="mb-8 flex items-center justify-between gap-4">
+    <h1 class="text-2xl font-bold text-[color:var(--foreground)]">Forge Playground — Button</h1>
+
+    <ui-button variant="outline" (pressed)="toggleTheme()">
+      Theme: {{ theme() === 'dark' ? 'Dark' : 'Light' }}
+    </ui-button>
+  </div>
+
+  <!-- Test 1: Variants -->
+  <section class="mb-8">
+    <h2 class="mb-4 text-lg font-semibold text-[color:var(--muted)]">Variants</h2>
+    <div class="flex gap-4">
+      <ui-button variant="solid">Solid</ui-button>
+      <ui-button variant="outline">Outline</ui-button>
+      <ui-button variant="ghost">Ghost</ui-button>
+      <ui-button variant="brand">Brand ✨</ui-button>
+    </div>
+  </section>
+
+  <!-- Test 2: Sizes -->
+  <section class="mb-8">
+    <h2 class="mb-4 text-lg font-semibold text-[color:var(--muted)]">Sizes</h2>
+    <div class="flex items-center gap-4">
+      <ui-button size="sm">Small</ui-button>
+      <ui-button size="md">Medium</ui-button>
+      <ui-button size="lg">Large</ui-button>
+    </div>
+  </section>
+
+  <!-- Test 3: States -->
+  <section class="mb-8">
+    <h2 class="mb-4 text-lg font-semibold text-[color:var(--muted)]">States</h2>
+    <div class="flex gap-4">
+      <ui-button>Idle (default)</ui-button>
+      <ui-button [disabled]="true">Disabled</ui-button>
+      <ui-button [loading]="true">Loading...</ui-button>
+      <ui-button [disabled]="true" [loading]="true">Both</ui-button>
+    </div>
+  </section>
+
+  <!-- Test 4: data-state attribute -->
+  <section class="mb-8">
+    <h2 class="mb-4 text-lg font-semibold text-[color:var(--muted)]">
+      data-state (inspect in DevTools)
+    </h2>
+    <div class="flex gap-4">
+      <ui-button>data-state="idle"</ui-button>
+      <ui-button [disabled]="true">data-state="disabled"</ui-button>
+      <ui-button [loading]="true">data-state="loading"</ui-button>
+    </div>
+  </section>
+
+  <!-- Test 5: Click event -->
+  <section class="mb-8">
+    <h2 class="mb-4 text-lg font-semibold text-[color:var(--muted)]">Click Event</h2>
+    <div class="flex gap-4">
+      <ui-button (pressed)="onPress($event)"> Click me (check console) </ui-button>
+      <ui-button [disabled]="true" (pressed)="onPress($event)">
+        Disabled (should NOT fire)
+      </ui-button>
+    </div>
+    <p class="mt-2 text-sm text-[color:var(--muted)]">Click count: {{ clickCount() }}</p>
+  </section>
+</div>
